@@ -446,15 +446,11 @@ export default function CityGridMap({
     return best;
   };
 
-  // Start pickup dragging only when not clicking a driver
+  // Start pickup dragging (allowed anywhere, including next to a driver)
   const onPointerDown = (e) => {
     if (e.button !== undefined && e.button !== 0) return;
 
     if (mode !== 'pickup') return;
-
-    const driverId = findDriverAt(e);
-
-    if (driverId) return;
 
     frozenView.current = { vx, vy, span };
     dragging.current = true;
